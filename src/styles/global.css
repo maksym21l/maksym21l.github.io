@@ -27,7 +27,7 @@
   --wrap: 1180px;
   --bar-h: 76px;
   --ease: cubic-bezier(.22, 1, .36, 1);
-  --shadow: 0 1px 2px rgb(14 17 22 / .06), 0 8px 24px -12px rgb(14 17 22 / .18);
+  --shadow: 0 0 0 1px rgb(14 17 22 / .07), 0 2px 6px rgb(14 17 22 / .06);
 
   --fs-xs: 0.8125rem;
   --fs-sm: 0.9375rem;
@@ -102,7 +102,8 @@ p { margin: 0; text-wrap: pretty; }
   .js [data-reveal] { opacity: 1; transform: none; }
 }
 
-/* page transitions */
+/* page transitions: native cross-document view transitions, no router script */
+@view-transition { navigation: auto; }
 @keyframes vt-in { from { opacity: 0; transform: translateY(12px); } }
 @keyframes vt-out { to { opacity: 0; } }
 ::view-transition-old(root) { animation: 180ms ease both vt-out; }
