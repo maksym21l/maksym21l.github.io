@@ -1,0 +1,218 @@
+[
+ {
+  "name": "hero",
+  "model": "flux-2-klein-4b",
+  "w": 1024,
+  "h": 1024,
+  "seed": 7,
+  "prompt": "A tidy developer desk by a window at golden hour, a laptop showing an abstract chat interface, a smartphone, a cup of coffee and an open notebook with hand drawn flowcharts and arrows, warm and calm, Eastern European apartment, candid editorial photograph, natural light, realistic, 35mm, shallow depth of field, no text, no logos, no watermark"
+ },
+ {
+  "name": "svc-bot",
+  "model": "flux-2-klein-4b",
+  "w": 1024,
+  "h": 768,
+  "seed": 7,
+  "prompt": "A young woman at a cafe holds a smartphone and taps a payment button in a messenger chat, screen glowing softly, blurred screen content, candid editorial photograph, natural light, realistic, 35mm, shallow depth of field, no text, no logos, no watermark"
+ },
+ {
+  "name": "svc-delivery",
+  "model": "flux-2-klein-4b",
+  "w": 1024,
+  "h": 768,
+  "seed": 7,
+  "prompt": "Hands of a small online shop owner packing a cardboard parcel on a wooden table next to a phone showing a delivery tracking map, rolls of tape, tidy shelves behind, candid editorial photograph, natural light, realistic, 35mm, shallow depth of field, no text, no logos, no watermark"
+ },
+ {
+  "name": "svc-data",
+  "model": "flux-2-klein-4b",
+  "w": 1024,
+  "h": 768,
+  "seed": 7,
+  "prompt": "A laptop on a bright desk showing a clean spreadsheet with many rows and small thumbnails, a person's hand on the trackpad, plant and window light, blurred screen detail, candid editorial photograph, natural light, realistic, 35mm, shallow depth of field, no text, no logos, no watermark"
+ },
+ {
+  "name": "svc-plan",
+  "model": "flux-2-klein-4b",
+  "w": 1024,
+  "h": 768,
+  "seed": 7,
+  "prompt": "Hands placing colorful sticky notes on a whiteboard with a process diagram of boxes and arrows, small team workshop, bright office, candid editorial photograph, natural light, realistic, 35mm, shallow depth of field, no text, no logos, no watermark"
+ },
+ {
+  "name": "trap-cover",
+  "model": "flux-2-klein-4b",
+  "w": 1024,
+  "h": 768,
+  "seed": 11,
+  "prompt": "Students dancing at a night party, colorful stage lights and haze, a young woman in front holds up a smartphone with a QR ticket on screen, candid editorial photograph, natural light, realistic, 35mm, shallow depth of field, no text, no logos, no watermark"
+ },
+ {
+  "name": "trap-before",
+  "model": "flux-2-klein-4b",
+  "w": 1024,
+  "h": 768,
+  "seed": 7,
+  "prompt": "Chaos at the entrance of a student party: a handwritten paper guest list on a clipboard, a cash box with crumpled banknotes, a long impatient queue in dim light, candid editorial photograph, natural light, realistic, 35mm, shallow depth of field, no text, no logos, no watermark"
+ },
+ {
+  "name": "trap-after",
+  "model": "flux-2-klein-4b",
+  "w": 1024,
+  "h": 768,
+  "seed": 7,
+  "prompt": "A friendly door staff member scans a QR code on a guest's smartphone with a phone at a party entrance, short calm line, neon light, candid editorial photograph, natural light, realistic, 35mm, shallow depth of field, no text, no logos, no watermark"
+ },
+ {
+  "name": "trap-ctx",
+  "model": "flux-2-klein-4b",
+  "w": 1024,
+  "h": 768,
+  "seed": 7,
+  "prompt": "Lounge tables with reserved signs near a stage at a club before a party, soft colored lights, empty seats waiting for guests, candid editorial photograph, natural light, realistic, 35mm, shallow depth of field, no text, no logos, no watermark"
+ },
+ {
+  "name": "fin-cover",
+  "model": "flux-2-klein-4b",
+  "w": 1024,
+  "h": 768,
+  "seed": 7,
+  "prompt": "A young man at a kitchen table in the evening looks at a smartphone showing a colorful donut chart of spending, cup of tea, calm mood, candid editorial photograph, natural light, realistic, 35mm, shallow depth of field, no text, no logos, no watermark"
+ },
+ {
+  "name": "fin-before",
+  "model": "flux-2-klein-4b",
+  "w": 1024,
+  "h": 768,
+  "seed": 7,
+  "prompt": "A messy table covered with paper receipts, two bank cards, a calculator and a crumpled notebook with handwritten expenses, stressed hand on forehead, candid editorial photograph, natural light, realistic, 35mm, shallow depth of field, no text, no logos, no watermark"
+ },
+ {
+  "name": "fin-after",
+  "model": "flux-2-klein-4b",
+  "w": 1024,
+  "h": 768,
+  "seed": 7,
+  "prompt": "A neat desk with a smartphone showing a clean budget chart with categories, a piggy bank and a plant, morning light, organized and calm, candid editorial photograph, natural light, realistic, 35mm, shallow depth of field, no text, no logos, no watermark"
+ },
+ {
+  "name": "shop-cover",
+  "model": "flux-2-klein-4b",
+  "w": 1024,
+  "h": 768,
+  "seed": 7,
+  "prompt": "A small home online store: a young woman packing an order into a box with a printed shipping label, shelves with products, phone on the table, candid editorial photograph, natural light, realistic, 35mm, shallow depth of field, no text, no logos, no watermark"
+ },
+ {
+  "name": "shop-before",
+  "model": "flux-2-klein-4b",
+  "w": 1024,
+  "h": 768,
+  "seed": 7,
+  "prompt": "A cluttered desk of an online seller: a notebook with handwritten orders, sticky notes, a phone flooded with message notifications, tired hands, candid editorial photograph, natural light, realistic, 35mm, shallow depth of field, no text, no logos, no watermark"
+ },
+ {
+  "name": "shop-after",
+  "model": "flux-2-klein-4b",
+  "w": 1024,
+  "h": 768,
+  "seed": 7,
+  "prompt": "A neat stack of labeled cardboard parcels ready for a courier near the door, a smartphone showing a checklist of orders, bright tidy room, candid editorial photograph, natural light, realistic, 35mm, shallow depth of field, no text, no logos, no watermark"
+ },
+ {
+  "name": "auto-cover",
+  "model": "flux-2-klein-4b",
+  "w": 1024,
+  "h": 768,
+  "seed": 7,
+  "prompt": "A used car lot at sunset with rows of cars, a buyer holding a smartphone in the foreground looking at a listing, warm light, candid editorial photograph, natural light, realistic, 35mm, shallow depth of field, no text, no logos, no watermark"
+ },
+ {
+  "name": "auto-before",
+  "model": "flux-2-klein-4b",
+  "w": 1024,
+  "h": 768,
+  "seed": 7,
+  "prompt": "A tired man late at night in bed scrolling car listings on a phone, the blue screen glow lighting his face, dark room, candid editorial photograph, natural light, realistic, 35mm, shallow depth of field, no text, no logos, no watermark"
+ },
+ {
+  "name": "auto-after",
+  "model": "flux-2-klein-4b",
+  "w": 1024,
+  "h": 768,
+  "seed": 7,
+  "prompt": "A relaxed man drinking coffee in the morning smiles at a new notification on his smartphone, bright kitchen, candid editorial photograph, natural light, realistic, 35mm, shallow depth of field, no text, no logos, no watermark"
+ },
+ {
+  "name": "pars-cover",
+  "model": "flux-2-klein-4b",
+  "w": 1024,
+  "h": 768,
+  "seed": 7,
+  "prompt": "A wide monitor on a desk showing a grid of property and car listing cards, a mug and keyboard, modern workspace, slightly blurred screen, candid editorial photograph, natural light, realistic, 35mm, shallow depth of field, no text, no logos, no watermark"
+ },
+ {
+  "name": "pars-before",
+  "model": "flux-2-klein-4b",
+  "w": 1024,
+  "h": 768,
+  "seed": 7,
+  "prompt": "An office worker manually copying information from a web browser into a spreadsheet, two windows side by side, overwhelmed expression, evening, candid editorial photograph, natural light, realistic, 35mm, shallow depth of field, no text, no logos, no watermark"
+ },
+ {
+  "name": "pars-after",
+  "model": "flux-2-klein-4b",
+  "w": 1024,
+  "h": 768,
+  "seed": 7,
+  "prompt": "A laptop showing a clean sorted spreadsheet with columns of prices and locations, a satisfied person pointing at the screen, daylight, candid editorial photograph, natural light, realistic, 35mm, shallow depth of field, no text, no logos, no watermark"
+ },
+ {
+  "name": "taxi-cover",
+  "model": "flux-2-klein-4b",
+  "w": 1024,
+  "h": 768,
+  "seed": 7,
+  "prompt": "A yellow taxi waiting at a wet city street at night with reflections, a passenger walking towards it holding a phone with a map, candid editorial photograph, natural light, realistic, 35mm, shallow depth of field, no text, no logos, no watermark"
+ },
+ {
+  "name": "taxi-before",
+  "model": "flux-2-klein-4b",
+  "w": 1024,
+  "h": 768,
+  "seed": 7,
+  "prompt": "A woman standing in the rain on a sidewalk at night, calling on her phone and waiting, no taxi in sight, umbrella, candid editorial photograph, natural light, realistic, 35mm, shallow depth of field, no text, no logos, no watermark"
+ },
+ {
+  "name": "taxi-after",
+  "model": "flux-2-klein-4b",
+  "w": 1024,
+  "h": 768,
+  "seed": 7,
+  "prompt": "Close-up of a smartphone in hand showing a map with a car icon approaching and an arrival time, city street background, night bokeh, candid editorial photograph, natural light, realistic, 35mm, shallow depth of field, no text, no logos, no watermark"
+ },
+ {
+  "name": "qr-cover",
+  "model": "flux-2-klein-4b",
+  "w": 1024,
+  "h": 768,
+  "seed": 7,
+  "prompt": "A bright university cafeteria with students carrying trays of food, long tables, daylight through large windows, candid editorial photograph, natural light, realistic, 35mm, shallow depth of field, no text, no logos, no watermark"
+ },
+ {
+  "name": "qr-before",
+  "model": "flux-2-klein-4b",
+  "w": 1024,
+  "h": 768,
+  "seed": 7,
+  "prompt": "A cafeteria cashier writing names in a paper notebook while a queue of students waits holding cash, slightly chaotic, candid editorial photograph, natural light, realistic, 35mm, shallow depth of field, no text, no logos, no watermark"
+ },
+ {
+  "name": "qr-after",
+  "model": "flux-2-klein-4b",
+  "w": 1024,
+  "h": 768,
+  "seed": 7,
+  "prompt": "A student holds a smartphone with a QR code over a scanner at a cafeteria counter, the cashier smiles, fast service, candid editorial photograph, natural light, realistic, 35mm, shallow depth of field, no text, no logos, no watermark"
+ }
+]

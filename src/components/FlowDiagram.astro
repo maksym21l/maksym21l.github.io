@@ -1,0 +1,45 @@
+---
+// A process drawn as connected steps: the code's logic as a picture. The order is real, so steps are numbered.
+import type { FlowSpec } from '../data/projects';
+interface Props { spec: FlowSpec; label: string }
+const { spec, label } = Astro.props;
+---
+<ol class="flow" aria-label={label} data-reveal-group>
+  {spec.nodes.map((n, i) => (
+    <li class="flow__node" data-reveal style={`--i:${i}`}>
+      <span class="flow__num" aria-hidden="true">{i + 1}</span>
+      <span class="flow__body">
+        <span class="flow__label">{n.label}</span>
+        {n.note && <span class="flow__note">{n.note}</span>}
+      </span>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .flow { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; counter-reset: f; position: relative; }
+  .flow__node {
+    position: relative; display: grid; grid-template-columns: 44px 1fr; gap: 14px; align-items: center;
+    padding: 14px 16px; border-radius: var(--r-md); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line);
+  }
+  /* the connector between steps (vertical on a phone) */
+  .flow__node:not(:last-child)::after {
+    content: ''; position: absolute; left: 37px; top: 100%; width: 2px; height: 12px;
+    background: linear-gradient(var(--accent), rgb(36 72 255 / .25));
+  }
+  .flow__num {
+    width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center;
+    background: var(--accent-soft); color: var(--accent); font-weight: 700; font-variant-numeric: tabular-nums;
+  }
+  .flow__node:last-child .flow__num { background: var(--accent); color: var(--accent-ink); }
+  .flow__body { display: grid; gap: 2px; min-width: 0; }
+  .flow__label { font-weight: 600; }
+  .flow__note { font-size: var(--fs-sm); color: var(--muted); }
+  @media (min-width: 900px) {
+    .flow { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; }
+    .flow__node { grid-template-columns: 1fr; align-content: start; padding: 18px; min-height: 150px; }
+    .flow__node:not(:last-child)::after {
+      left: 100%; top: 40px; width: 14px; height: 2px; background: linear-gradient(90deg, var(--accent), rgb(36 72 255 / .25));
+    }
+  }
+</style>

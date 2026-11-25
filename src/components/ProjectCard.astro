@@ -1,0 +1,39 @@
+---
+import { Picture } from 'astro:assets';
+import type { Project } from '../data/projects';
+import Icon from './Icon.astro';
+interface Props { project: Project; eager?: boolean }
+const { project: p, eager = false } = Astro.props;
+---
+<a class="card" href={`/projects/${p.slug}/`} data-reveal>
+  <div class="card__media">
+    <Picture src={p.cover.src} alt={p.cover.alt} formats={['avif', 'webp']} widths={[400, 640, 900]}
+      sizes="(min-width: 900px) 560px, 100vw" loading={eager ? 'eager' : 'lazy'} transition:name={`cover-${p.slug}`} />
+    <span class:list={['chip', p.status === 'Готово' ? 'chip--good' : 'chip--work', 'card__status']}><span class="dot"></span>{p.status}</span>
+  </div>
+  <div class="card__body">
+    <span class="card__name">{p.name}</span>
+    <h3>{p.title}</h3>
+    <p class="card__line">{p.oneLiner}</p>
+    <span class="card__more">Дивитись проєкт <Icon name="ui-arrow-right" size={18} /></span>
+  </div>
+</a>
+
+<style>
+  .card {
+    display: grid; text-decoration: none; background: var(--surface); border-radius: var(--r-lg); overflow: hidden;
+    box-shadow: var(--shadow); transition: transform .35s var(--ease), box-shadow .35s var(--ease);
+  }
+  .card:hover { transform: translateY(-4px); box-shadow: 0 2px 4px rgb(14 17 22 / .06), 0 24px 48px -20px rgb(14 17 22 / .3); }
+  .card:active { transform: scale(.985); }
+  .card__media { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--surface-2); }
+  .card__media :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
+  .card:hover .card__media :global(img) { transform: scale(1.04); }
+  .card__status { position: absolute; left: 12px; top: 12px; }
+  .card__body { display: grid; gap: 8px; padding: 18px 18px 20px; }
+  .card__name { font-size: var(--fs-xs); font-weight: 600; color: var(--muted); }
+  .card__line { color: var(--ink-2); }
+  .card__more { display: inline-flex; align-items: center; gap: 6px; margin-top: 4px; font-weight: 600; color: var(--accent); }
+  .card:hover .card__more :global(svg) { transform: translateX(3px); }
+  .card__more :global(svg) { transition: transform .25s var(--ease); }
+</style>

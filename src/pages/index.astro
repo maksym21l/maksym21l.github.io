@@ -1,0 +1,257 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import BeforeAfter from '../components/BeforeAfter.astro';
+import Icon from '../components/Icon.astro';
+import { projects, bySlug } from '../data/projects';
+import { img } from '../data/images';
+
+const hero = img('gen/hero');
+const me = img('real/me');
+const trap = bySlug('trap-party')!;
+
+const services = [
+  { title: 'Бот, який продає', text: 'Каталог, кошик, оплата Monobank, квитки чи товари. Ви бачите замовлення, бот робить решту.', img: img('gen/svc-bot'), alt: 'Дівчина оплачує покупку в чаті з ботом', ex: 'trap-party', exName: 'Trap Party' },
+  { title: 'Замовлення з доставкою', text: 'Бот сам бере місто й відділення Нової Пошти і пише покупцю, де посилка.', img: img('gen/svc-delivery'), alt: 'Продавець пакує посилку поруч із телефоном з картою доставки', ex: 'shop-bot', exName: 'Бот-магазин' },
+  { title: 'Дані з сайтів у таблицю', text: 'Оголошення, ціни, вакансії: збираю з сайтів у Excel чи JSON або надсилаю нові в Telegram.', img: img('gen/svc-data'), alt: 'Ноутбук з таблицею зібраних оголошень', ex: 'parsers', exName: 'Парсери' },
+  { title: 'План перед розробкою', text: 'Перетворюю ідею на зрозумілі вимоги, схеми й екрани, з якими будь-який розробник почне одразу.', img: img('gen/svc-plan'), alt: 'Руки клеять стікери на дошку зі схемою процесу', ex: 'taxi-app', exName: 'Taxi App' },
+];
+
+const steps = [
+  { t: 'Ви пишете задачу', d: 'Кількома реченнями в Telegram чи по телефону. Технічні слова не потрібні.' },
+  { t: 'Я розписую план', d: 'Що саме буде зроблено, з яких кроків, і які терміни. Ви погоджуєте до старту.' },
+  { t: 'Роблю і перевіряю', d: 'Пишу код і перевіряю тестами: оплата, дублікати, одночасні замовлення.' },
+  { t: 'Передаю і запускаю', d: 'Код на GitHub з інструкцією, допомагаю запустити бот чи сайт.' },
+];
+
+const faq = [
+  { q: 'Скільки це коштує?', a: 'Ціну скажу після того, як прочитаю задачу. Вона залежить від оплат, адмінки та інтеграцій.' },
+  { q: 'Чи є у вас комерційний досвід?', a: 'Поки ні. Усі проєкти на сайті мої власні або навчальні, і кожен можу показати в коді. Що вмію, а що ні, кажу одразу.' },
+  { q: 'Я не розбираюся в техніці. Це проблема?', a: 'Ні. Опишіть, що має відбуватися, своїми словами. Технічну частину я розпишу сам і поясню простими словами.' },
+  { q: 'Що я отримаю в кінці?', a: 'Робочий бот або скрипт, код на GitHub з інструкцією запуску і пояснення, як ним користуватися.' },
+  { q: 'Як з вами зв’язатися?', a: 'Telegram @maks1i_k, телефон +380 93 627 36 71 або Instagram @maksss1im.rrr. Кнопка «Написати» завжди внизу екрана.' },
+];
+---
+<Base title="Максим Лесів: Telegram-боти і парсери на Python" description="Роблю Telegram-ботів з оплатою і доставкою, збираю дані з сайтів у таблиці, розписую вимоги перед розробкою. Приклади робіт з картинками і контакт в один тап.">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <p class="hero__who"><Picture src={me} alt="" widths={[64, 128]} sizes="48px" formats={['avif', 'webp']} class="hero__ava" loading="eager" /> Максим Лесів · Python-розробник</p>
+        <h1 class="hero__h1">Telegram-боти й парсери, які <span class="hl">роблять роботу за вас</span></h1>
+        <p class="lead hero__lead">Бот приймає оплату й замовлення, скрипт збирає дані з сайтів. Перед роботою я розписую, що саме ви отримаєте.</p>
+        <div class="hero__cta">
+          <a class="btn btn--primary" href="#contact" data-open-contacts><Icon name="ui-message-circle" size={20} />Написати мені</a>
+          <a class="btn btn--ghost" href="#work">Дивитись роботи</a>
+        </div>
+        <ul class="hero__facts" role="list">
+          <li><b>7</b> проєктів з картинками</li>
+          <li><b>8</b> репозиторіїв на GitHub</li>
+          <li><b>3</b> способи зв’язку</li>
+        </ul>
+      </div>
+      <div class="hero__media">
+        <Picture src={hero} alt="Робоче місце розробника: ноутбук, телефон і блокнот зі схемами" widths={[480, 720, 1000]} sizes="(min-width: 900px) 520px, 100vw" formats={['avif', 'webp']} loading="eager" fetchpriority="high" class="hero__img" />
+        <div class="hero__float hero__float--a"><Icon name="telegram" size={28} /><span><b>Нове замовлення</b><small>оплата підтверджена</small></span></div>
+        <div class="hero__float hero__float--b"><Icon name="ui-check" size={20} /><span>Посилку відправлено</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUICK ANSWERS: what a visitor asks first, one tap each -->
+  <nav class="quick wrap" aria-label="Швидкі відповіді">
+    <a href="#services">Що ви робите?</a>
+    <a href="#work">Покажіть приклади</a>
+    <a href="#how">Як ми працюємо?</a>
+    <a href="#faq">Скільки коштує?</a>
+  </nav>
+
+  <!-- SERVICES -->
+  <section class="section" id="services">
+    <div class="wrap">
+      <div class="head" data-reveal>
+        <p class="eyebrow">Що я можу зробити</p>
+        <h2>Чотири задачі, які я беру</h2>
+      </div>
+      <div class="svc" data-reveal-group>
+        {services.map((s, i) => (
+          <article class="svc__item" data-reveal>
+            <div class="svc__media"><Picture src={s.img} alt={s.alt} widths={[360, 560, 760]} sizes="(min-width: 900px) 280px, 100vw" formats={['avif', 'webp']} loading="lazy" /></div>
+            <div class="svc__body">
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+              <a class="svc__ex" href={`/projects/${s.ex}/`}>Приклад: {s.exName} <Icon name="ui-arrow-right" size={16} /></a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section class="section section--alt" id="work">
+    <div class="wrap">
+      <div class="head" data-reveal>
+        <p class="eyebrow">Роботи</p>
+        <h2>Проєкти: задача, план і результат</h2>
+        <p class="muted">Натисніть на проєкт, щоб побачити, що просили, як я це розписав і що вийшло.</p>
+      </div>
+      <div class="work" data-reveal-group>
+        {projects.map((p, i) => <ProjectCard project={p} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- BEFORE / AFTER -->
+  <section class="section" id="before-after">
+    <div class="wrap ba-wrap">
+      <div class="head" data-reveal>
+        <p class="eyebrow">До і після</p>
+        <h2>Потягніть повзунок, щоб побачити різницю</h2>
+        <p class="muted">{trap.name}: так вечірки продавали квитки до бота і так вони працюють з ним.</p>
+      </div>
+      <div data-reveal><BeforeAfter {...trap.beforeAfter} /></div>
+      <a class="btn btn--ghost ba-more" href={`/projects/${trap.slug}/`}>Як я це зробив <Icon name="ui-arrow-right" size={18} /></a>
+    </div>
+  </section>
+
+  <!-- HOW WE WORK -->
+  <section class="section section--alt" id="how">
+    <div class="wrap">
+      <div class="head" data-reveal>
+        <p class="eyebrow">Як ми працюємо</p>
+        <h2>Від повідомлення до готового бота</h2>
+      </div>
+      <ol class="steps" data-reveal-group>
+        {steps.map((s, i) => (
+          <li class="steps__item" data-reveal><span class="steps__n">{i + 1}</span><div><h3>{s.t}</h3><p>{s.d}</p></div></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section" id="about">
+    <div class="wrap about">
+      <div class="about__photo" data-reveal>
+        <Picture src={me} alt="Максим Лесів" widths={[360, 560, 720]} sizes="(min-width: 900px) 420px, 100vw" formats={['avif', 'webp']} loading="lazy" />
+      </div>
+      <div class="about__text stack" data-reveal>
+        <p class="eyebrow">Хто я</p>
+        <h2>Максим, Python-розробник і бізнес-аналітик</h2>
+        <p class="lead">Я з Івано-Франківська, працюю віддалено. Пишу Telegram-ботів і парсери на Python, а до коду розписую вимоги так, як це роблять бізнес-аналітики: ролі, кроки, схеми.</p>
+        <p>Через це ви ще до старту знаєте, що отримаєте, а я не роблю зайвого. Код здаю з інструкцією, без паролів і ключів усередині.</p>
+        <div class="about__cta">
+          <a class="btn btn--primary" href="#contact" data-open-contacts>Написати Максиму</a>
+          <a class="btn btn--ghost" href="https://github.com/maksym21l?tab=repositories" target="_blank" rel="noopener"><Icon name="github" size={20} />GitHub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section section--alt" id="faq">
+    <div class="wrap faq-wrap">
+      <div class="head" data-reveal>
+        <p class="eyebrow">Питання</p>
+        <h2>Що зазвичай питають перед замовленням</h2>
+      </div>
+      <div class="faq">
+        {faq.map((f, i) => (
+          <details class="faq__item" open={i === 0} data-reveal>
+            <summary>{f.q}<span class="faq__plus" aria-hidden="true"></span></summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hl { color: var(--accent); }
+  .hero { padding-block: clamp(20px, 4vw, 64px) clamp(28px, 5vw, 72px); overflow: hidden; }
+  .hero__grid { display: grid; gap: 28px; }
+  .hero__copy { display: grid; gap: 18px; align-content: start; }
+  .hero__who { display: inline-flex; align-items: center; gap: 10px; font-size: var(--fs-sm); font-weight: 600; color: var(--ink-2); }
+  .hero__who :global(.hero__ava) { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; object-position: 50% 20%; box-shadow: 0 0 0 2px #fff, 0 0 0 3px var(--line); }
+  .hero__h1 { font-size: clamp(2.1rem, 1.5rem + 3.4vw, 4.4rem); }
+  .hero__lead { max-width: 560px; }
+  .hero__cta { display: grid; gap: 10px; }
+  .hero__facts { list-style: none; padding: 0; margin: 4px 0 0; display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: var(--fs-sm); color: var(--muted); }
+  .hero__facts b { color: var(--ink); font-size: var(--fs-md); }
+  .hero__media { position: relative; border-radius: var(--r-xl); overflow: hidden; aspect-ratio: 4 / 3; background: var(--surface-2); box-shadow: var(--shadow); }
+  .hero__media :global(.hero__img) { width: 100%; height: 100%; object-fit: cover; }
+  .hero__float {
+    position: absolute; display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 16px;
+    background: rgb(255 255 255 / .92); backdrop-filter: blur(10px); box-shadow: 0 12px 30px -12px rgb(0 0 0 / .35); font-size: var(--fs-sm);
+    animation: float-in .9s var(--ease) both, bob 6s ease-in-out 1.2s infinite;
+  }
+  .hero__float span { display: grid; line-height: 1.25; }
+  .hero__float small { color: var(--muted); }
+  .hero__float--a { left: 12px; bottom: 12px; }
+  .hero__float--b { right: 12px; top: 12px; color: var(--good); font-weight: 600; animation-delay: .25s, 2s; }
+  @keyframes float-in { from { opacity: 0; transform: translateY(16px) scale(.96); } }
+  @keyframes bob { 50% { transform: translateY(-6px); } }
+  /* first paint: the copy rises in once, CSS only */
+  .hero__copy > * { animation: rise .8s var(--ease) both; }
+  .hero__copy > *:nth-child(2) { animation-delay: .06s; } .hero__copy > *:nth-child(3) { animation-delay: .12s; }
+  .hero__copy > *:nth-child(4) { animation-delay: .18s; } .hero__copy > *:nth-child(5) { animation-delay: .24s; }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+  @media (min-width: 560px) { .hero__cta { grid-auto-flow: column; justify-content: start; } }
+  @media (min-width: 900px) {
+    .hero__grid { grid-template-columns: 1.1fr .9fr; align-items: center; gap: 56px; }
+    .hero__media { aspect-ratio: 1 / 1; }
+  }
+
+  .quick { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; -webkit-overflow-scrolling: touch; }
+  .quick::-webkit-scrollbar { display: none; }
+  .quick a { flex: none; min-height: 44px; display: inline-flex; align-items: center; padding: 0 16px; border-radius: 999px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); text-decoration: none; font-weight: 600; font-size: var(--fs-sm); }
+  .quick a:hover { box-shadow: inset 0 0 0 1px var(--accent); color: var(--accent); }
+
+  .section--alt { background: var(--surface); }
+  .svc { display: grid; gap: 16px; }
+  .svc__item { display: grid; background: var(--surface); border-radius: var(--r-lg); overflow: hidden; box-shadow: var(--shadow); }
+  .svc__media { aspect-ratio: 16 / 10; overflow: hidden; }
+  .svc__media :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .svc__body { display: grid; gap: 8px; padding: 18px; }
+  .svc__body p { color: var(--ink-2); }
+  .svc__ex { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-weight: 600; color: var(--accent); text-decoration: none; }
+  @media (min-width: 640px) { .svc { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1100px) { .svc { grid-template-columns: repeat(4, 1fr); } }
+
+  .work { display: grid; gap: 18px; }
+  @media (min-width: 700px) { .work { grid-template-columns: 1fr 1fr; gap: 24px; } }
+  @media (min-width: 1100px) { .work { grid-template-columns: repeat(3, 1fr); } }
+
+  .ba-wrap { display: grid; gap: 8px; }
+  .ba-more { justify-self: start; margin-top: 16px; }
+
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+  .steps__item { display: grid; grid-template-columns: 52px 1fr; gap: 16px; align-items: start; padding: 18px; border-radius: var(--r-lg); background: var(--bg); }
+  .steps__n { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; background: var(--ink); color: #fff; font-weight: 700; font-size: 1.25rem; }
+  .steps__item h3 { margin-bottom: 4px; }
+  .steps__item p { color: var(--ink-2); }
+  @media (min-width: 900px) { .steps { grid-template-columns: repeat(4, 1fr); } .steps__item { grid-template-columns: 1fr; } }
+
+  .about { display: grid; gap: 28px; align-items: center; }
+  .about__photo { border-radius: var(--r-xl); overflow: hidden; aspect-ratio: 4 / 5; max-width: 440px; box-shadow: var(--shadow); }
+  .about__photo :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .about__cta { display: grid; gap: 10px; margin-top: 8px; }
+  @media (min-width: 560px) { .about__cta { grid-auto-flow: column; justify-content: start; } }
+  @media (min-width: 900px) { .about { grid-template-columns: 420px 1fr; gap: 64px; } }
+
+  .faq-wrap { max-width: 860px; }
+  .faq { display: grid; gap: 10px; }
+  .faq__item { background: var(--bg); border-radius: var(--r-md); padding: 0 18px; }
+  .faq__item summary { list-style: none; cursor: pointer; min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px; font-weight: 600; font-size: var(--fs-md); }
+  .faq__item summary::-webkit-details-marker { display: none; }
+  .faq__item p { padding-bottom: 18px; color: var(--ink-2); }
+  .faq__plus { position: relative; flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--surface); }
+  .faq__plus::before, .faq__plus::after { content: ''; position: absolute; left: 8px; right: 8px; top: 13px; height: 2px; background: var(--ink); border-radius: 1px; transition: transform .3s var(--ease); }
+  .faq__plus::after { transform: rotate(90deg); }
+  .faq__item[open] .faq__plus::after { transform: rotate(0); }
+  .faq__item::details-content { block-size: 0; overflow: hidden; transition: block-size .35s var(--ease), content-visibility .35s allow-discrete; }
+  .faq__item[open]::details-content { block-size: auto; }
+</style>

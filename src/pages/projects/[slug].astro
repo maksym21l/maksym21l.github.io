@@ -1,0 +1,198 @@
+---
+import { Picture, getImage } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import BeforeAfter from '../../components/BeforeAfter.astro';
+import FlowDiagram from '../../components/FlowDiagram.astro';
+import Icon from '../../components/Icon.astro';
+import { projects, type Project, type Shot } from '../../data/projects';
+
+export function getStaticPaths() {
+  return projects.map((p, i) => ({ params: { slug: p.slug }, props: { p, next: projects[(i + 1) % projects.length] } }));
+}
+const { p, next } = Astro.props as { p: Project; next: Project };
+
+// tap a picture to open it full size (ERD and Jira are unreadable at phone width)
+async function full(s: Shot) { return (await getImage({ src: s.src, width: Math.min(s.src.width, 1600), format: 'webp' })).src; }
+const planShots = await Promise.all(p.planning.shots.map(async (s) => ({ ...s, full: await full(s) })));
+const resultShots = await Promise.all(p.result.shots.map(async (s) => ({ ...s, full: await full(s) })));
+---
+<Base title={`${p.name}: ${p.title} · Максим Лесів`} description={`${p.oneLiner} Задача, план і результат проєкту ${p.name}.`} image={p.cover.src}>
+  <article>
+    <header class="ph">
+      <div class="wrap ph__grid">
+        <div class="ph__copy">
+          <a class="ph__back" href="/#work"><Icon name="ui-arrow-right" size={18} class="flip" />Усі роботи</a>
+          <span class:list={['chip', p.status === 'Готово' ? 'chip--good' : 'chip--work']}><span class="dot"></span>{p.status} · {p.name}</span>
+          <h1>{p.title}</h1>
+          <p class="lead">{p.oneLiner}</p>
+          <ul class="ph__facts" role="list">{p.facts.map((f) => <li><Icon name="ui-check" size={18} />{f}</li>)}</ul>
+          <p class="ph__aud"><b>Для кого:</b> {p.audience}</p>
+        </div>
+        <div class="ph__media">
+          <Picture src={p.cover.src} alt={p.cover.alt} formats={['avif', 'webp']} widths={[480, 800, 1100]} sizes="(min-width: 900px) 560px, 100vw" loading="eager" fetchpriority="high" transition:name={`cover-${p.slug}`} />
+        </div>
+      </div>
+      <nav class="wrap toc" aria-label="Розділи проєкту">
+        <a href="#task">Задача</a><a href="#plan">Як я розписав</a><a href="#result">Що вийшло</a><a href="#ba">До і після</a><a href="#tech">Технології</a>
+      </nav>
+    </header>
+
+    <section class="section" id="task">
+      <div class="wrap block">
+        <div class="block__label" data-reveal><span class="block__n">1</span><h2>Задача</h2></div>
+        <div class="block__body stack" data-reveal>
+          <blockquote class="quote">{p.task.quote}</blockquote>
+          <p class="lead">{p.task.text}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="plan">
+      <div class="wrap block">
+        <div class="block__label" data-reveal><span class="block__n">2</span><h2>Як я розписав</h2></div>
+        <div class="block__body stack" data-reveal>
+          <p class="lead">{p.planning.text}</p>
+        </div>
+      </div>
+      <div class="wrap plan">
+        <FlowDiagram spec={p.planning.flow} label={`Схема роботи: ${p.name}`} />
+        <ul class="ticks" role="list" data-reveal-group>
+          {p.planning.steps.map((s) => <li data-reveal><Icon name="ui-check" size={18} />{s}</li>)}
+        </ul>
+        {planShots.length > 0 && (
+          <div class="shots" data-reveal-group>
+            {planShots.map((s) => (
+              <a class:list={['shot', { 'shot--wide': s.wide }]} href={s.full} target="_blank" rel="noopener" data-reveal>
+                <Picture src={s.src} alt={s.alt} formats={['avif', 'webp']} widths={[480, 800, 1200]} sizes="(min-width: 900px) 600px, 100vw" loading="lazy" />
+                <span class="shot__zoom">Відкрити повністю</span>
+              </a>
+            ))}
+          </div>
+        )}
+      </div>
+    </section>
+
+    <section class="section" id="result">
+      <div class="wrap block">
+        <div class="block__label" data-reveal><span class="block__n">3</span><h2>Що вийшло</h2></div>
+        <div class="block__body stack" data-reveal>
+          <p class="lead">{p.result.text}</p>
+          <ul class="ticks ticks--good" role="list">{p.result.points.map((s) => <li><Icon name="ui-check" size={18} />{s}</li>)}</ul>
+        </div>
+      </div>
+      <div class="wrap shots" data-reveal-group>
+        {resultShots.map((s) => (
+          <a class:list={['shot', { 'shot--wide': s.wide }]} href={s.full} target="_blank" rel="noopener" data-reveal>
+            <Picture src={s.src} alt={s.alt} formats={['avif', 'webp']} widths={[480, 800, 1200]} sizes="(min-width: 900px) 600px, 100vw" loading="lazy" />
+            <span class="shot__zoom">Відкрити повністю</span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="section section--alt" id="ba">
+      <div class="wrap">
+        <div class="head" data-reveal>
+          <p class="eyebrow">До і після</p>
+          <h2>Потягніть повзунок</h2>
+        </div>
+        <div data-reveal><BeforeAfter {...p.beforeAfter} /></div>
+      </div>
+    </section>
+
+    <section class="section" id="tech">
+      <div class="wrap block">
+        <div class="block__label" data-reveal><span class="block__n">4</span><h2>Технології простими словами</h2></div>
+        <ul class="tech block__body" role="list" data-reveal-group>
+          {p.tech.map((t) => (
+            <li data-reveal>
+              <span class="tech__icon">{t.icon ? <Icon name={t.icon} size={28} /> : <span class="tech__letter">{t.name.slice(0, 1)}</span>}</span>
+              <span><b>{t.name}</b><small>{t.plain}</small></span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      {p.repo && <div class="wrap repo"><a class="btn btn--ghost" href={p.repo} target="_blank" rel="noopener"><Icon name="github" size={20} />Код на GitHub</a></div>}
+    </section>
+
+    <section class="section section--alt">
+      <div class="wrap next">
+        <div class="next__cta stack" data-reveal>
+          <h2>Потрібно щось схоже?</h2>
+          <p class="lead">Опишіть задачу одним повідомленням, а я розпишу план і терміни.</p>
+          <a class="btn btn--primary" href="#contact" data-open-contacts><Icon name="ui-message-circle" size={20} />Написати мені</a>
+        </div>
+        <a class="next__card" href={`/projects/${next.slug}/`} data-reveal>
+          <Picture src={next.cover.src} alt="" formats={['avif', 'webp']} widths={[400, 640]} sizes="(min-width: 900px) 420px, 100vw" loading="lazy" />
+          <span class="next__txt"><small>Наступний проєкт</small><b>{next.title}</b></span>
+        </a>
+      </div>
+    </section>
+  </article>
+</Base>
+
+<style>
+  .ph { padding-block: clamp(16px, 3vw, 48px) 0; }
+  .ph__grid { display: grid; gap: 24px; }
+  .ph__copy { display: grid; gap: 14px; align-content: start; }
+  .ph__copy > * { animation: rise .7s var(--ease) both; }
+  .ph__copy > *:nth-child(3) { animation-delay: .05s; } .ph__copy > *:nth-child(4) { animation-delay: .1s; } .ph__copy > *:nth-child(5) { animation-delay: .15s; }
+  @keyframes rise { from { opacity: 0; transform: translateY(12px); } }
+  .ph__back { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-weight: 600; text-decoration: none; color: var(--muted); justify-self: start; }
+  .ph__back :global(.flip) { transform: scaleX(-1); }
+  .ph h1 { font-size: clamp(2rem, 1.4rem + 3vw, 3.6rem); }
+  .ph__facts { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+  .ph__facts li { display: flex; gap: 10px; align-items: center; font-weight: 500; }
+  .ph__facts :global(svg) { color: var(--accent); flex: none; }
+  .ph__aud { color: var(--ink-2); }
+  .ph__media { border-radius: var(--r-xl); overflow: hidden; aspect-ratio: 4 / 3; box-shadow: var(--shadow); background: var(--surface-2); }
+  .ph__media :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  @media (min-width: 900px) { .ph__grid { grid-template-columns: 1fr 1fr; align-items: center; gap: 56px; } }
+
+  .toc { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin-top: 24px; padding-bottom: 4px; }
+  .toc::-webkit-scrollbar { display: none; }
+  .toc a { flex: none; min-height: 44px; display: inline-flex; align-items: center; padding: 0 16px; border-radius: 999px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); text-decoration: none; font-weight: 600; font-size: var(--fs-sm); }
+  .toc a:hover { color: var(--accent); }
+
+  .section--alt { background: var(--surface); }
+  .block { display: grid; gap: 16px; }
+  .block__label { display: flex; align-items: center; gap: 14px; }
+  .block__n { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--ink); color: #fff; font-weight: 700; flex: none; }
+  .block__body { max-width: 760px; }
+  @media (min-width: 900px) { .block { grid-template-columns: 320px 1fr; gap: 48px; align-items: start; } .block__label { flex-direction: column; align-items: flex-start; } }
+
+  .quote { margin: 0; padding: 18px 20px; border-radius: var(--r-md); background: var(--accent-soft); color: var(--ink); font-size: var(--fs-lg); font-weight: 500; line-height: 1.4; }
+
+  .plan { display: grid; gap: 24px; margin-top: 28px; }
+  .ticks { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  .ticks li { display: flex; gap: 10px; align-items: flex-start; }
+  .ticks :global(svg) { flex: none; margin-top: 3px; color: var(--accent); }
+  .ticks--good :global(svg) { color: var(--good); }
+  @media (min-width: 900px) { .ticks { grid-template-columns: 1fr 1fr; gap: 12px 32px; } }
+
+  .shots { display: grid; gap: 14px; margin-top: 8px; }
+  #result .shots { margin-top: 28px; }
+  .shot { position: relative; display: block; border-radius: var(--r-lg); overflow: hidden; background: var(--surface-2); box-shadow: var(--shadow); }
+  .shot :global(img) { width: 100%; height: auto; transition: transform .8s var(--ease); }
+  .shot:hover :global(img) { transform: scale(1.02); }
+  .shot__zoom { position: absolute; right: 10px; bottom: 10px; padding: 6px 12px; border-radius: 999px; background: rgb(11 13 18 / .75); color: #fff; font-size: var(--fs-xs); font-weight: 600; }
+  @media (min-width: 900px) { .shots { grid-template-columns: 1fr 1fr; align-items: start; } .shot--wide { grid-column: 1 / -1; } }
+
+  .tech { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  .tech li { display: flex; align-items: center; gap: 14px; padding: 12px 14px; border-radius: var(--r-md); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
+  .tech__icon { width: 48px; height: 48px; border-radius: 12px; background: var(--bg); display: grid; place-items: center; flex: none; }
+  .tech__letter { font-weight: 700; color: var(--accent); }
+  .tech li > span:last-child { display: grid; }
+  .tech small { color: var(--muted); font-size: var(--fs-sm); }
+  @media (min-width: 700px) { .tech { grid-template-columns: 1fr 1fr; } }
+  .repo { margin-top: 20px; }
+
+  .next { display: grid; gap: 24px; align-items: center; }
+  .next__cta .btn { justify-self: start; }
+  .next__card { position: relative; display: block; border-radius: var(--r-lg); overflow: hidden; aspect-ratio: 16 / 10; text-decoration: none; box-shadow: var(--shadow); }
+  .next__card :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
+  .next__card:hover :global(img) { transform: scale(1.04); }
+  .next__txt { position: absolute; inset: auto 0 0 0; padding: 40px 18px 18px; background: linear-gradient(transparent, rgb(0 0 0 / .78)); color: #fff; display: grid; gap: 4px; }
+  .next__txt small { opacity: .8; }
+  @media (min-width: 900px) { .next { grid-template-columns: 1fr 420px; gap: 56px; } }
+</style>
