@@ -62,7 +62,8 @@ h1, h2, h3 { line-height: 1.08; letter-spacing: -0.03em; margin: 0; text-wrap: b
 h1 { font-size: var(--fs-2xl); }
 h2 { font-size: var(--fs-xl); }
 h3 { font-size: var(--fs-lg); letter-spacing: -0.02em; }
-p { margin: 0; text-wrap: pretty; }
+p { margin: 0; }
+.lead, .head p { text-wrap: pretty; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
 
 .wrap { width: 100%; max-width: calc(var(--wrap) + var(--gut) + var(--gut-r)); margin-inline: auto; padding-left: var(--gut); padding-right: var(--gut-r); }

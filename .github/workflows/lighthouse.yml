@@ -1,0 +1,28 @@
+name: Lighthouse (live site)
+
+# manual run: measures the deployed site on a clean runner (mobile profile, 3 runs per page)
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Run Lighthouse
+        run: |
+          for page in "" "projects/trap-party/" "projects/taxi-app/"; do
+            for i in 1 2 3; do
+              npx -y lighthouse@12 "https://maksym21l.github.io/$page" --quiet \
+                --chrome-flags="--headless=new --no-sandbox" \
+                --output=json --output-path=lh.json >/dev/null 2>&1 || true
+              node -e '
+                const l=require("./lh.json"),a=l.audits,c=l.categories;
+                const s=Object.entries(c).map(([k,v])=>k.slice(0,4)+"="+Math.round(v.score*100)).join(" ");
+                console.log("/'"$page"' run '"$i"':",s,"| LCP",a["largest-contentful-paint"].displayValue,"TBT",a["total-blocking-time"].displayValue,"CLS",a["cumulative-layout-shift"].displayValue);
+              ' | tee -a "$GITHUB_STEP_SUMMARY"
+            done
+          done

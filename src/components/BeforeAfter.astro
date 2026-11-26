@@ -67,8 +67,8 @@ const loading = eager ? 'eager' : 'lazy';
   .ba__before { position: absolute; inset: 0; }
   .ba__handle, .ba__range { display: none; }
   /* no JS: two pictures side by side */
-  .ba:not(.ba--live) .ba__stage { display: grid; grid-template-columns: 1fr 1fr; aspect-ratio: 8 / 3; }
-  .ba:not(.ba--live) .ba__stage :global(picture), .ba:not(.ba--live) .ba__before { position: relative; }
+  :global(html:not(.js)) .ba .ba__stage { display: grid; grid-template-columns: 1fr 1fr; aspect-ratio: 8 / 3; }
+  :global(html:not(.js)) .ba .ba__stage :global(picture), :global(html:not(.js)) .ba .ba__before { position: relative; }
 
   .ba--live .ba__before { clip-path: inset(0 calc(100% - var(--pos)) 0 0); z-index: 1; }
   .ba--live .ba__handle {
@@ -89,7 +89,7 @@ const loading = eager ? 'eager' : 'lazy';
   .ba__tag { position: absolute; top: 12px; z-index: 2; padding: 6px 12px; border-radius: 999px; font-size: var(--fs-xs); font-weight: 700; background: rgb(11 13 18 / .78); color: #fff; pointer-events: none; }
   .ba__tag--before { left: 12px; }
   .ba__tag--after { right: 12px; background: var(--accent); }
-  .ba:not(.ba--live) .ba__tag--before { left: 12px; }
+  :global(html:not(.js)) .ba .ba__tag--before { left: 12px; }
   .ba__caps { display: grid; gap: 8px; font-size: var(--fs-sm); color: var(--ink-2); }
   .ba__caps b { color: var(--ink); }
   @media (min-width: 700px) { .ba__caps { grid-template-columns: 1fr 1fr; } .ba__caps p:last-child { text-align: right; } }
