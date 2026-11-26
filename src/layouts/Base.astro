@@ -1,5 +1,7 @@
 ---
 import '@fontsource-variable/geist/wght.css';
+import geistCyr from '@fontsource-variable/geist/files/geist-cyrillic-wght-normal.woff2?url';
+import geistLat from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url';
 import '../styles/global.css';
 import ContactList from '../components/ContactList.astro';
 import Icon from '../components/Icon.astro';
@@ -16,6 +18,8 @@ const isHome = Astro.url.pathname === '/';
 <html lang="uk">
 <head>
   <meta charset="utf-8" />
+  <link rel="preload" href={geistCyr} as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href={geistLat} as="font" type="font/woff2" crossorigin />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>{title}</title>
   <meta name="description" content={description} />

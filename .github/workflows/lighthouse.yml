@@ -23,6 +23,7 @@ jobs:
                 const l=require("./lh.json"),a=l.audits,c=l.categories;
                 const s=Object.entries(c).map(([k,v])=>k.slice(0,4)+"="+Math.round(v.score*100)).join(" ");
                 console.log("/'"$page"' run '"$i"':",s,"| LCP",a["largest-contentful-paint"].displayValue,"TBT",a["total-blocking-time"].displayValue,"CLS",a["cumulative-layout-shift"].displayValue);
+                for (const s of (a["layout-shifts"]?.details?.items||[]).slice(0,3)) console.log("   shift",s.score?.toFixed(3),s.node?.snippet?.slice(0,120));
               ' | tee -a "$GITHUB_STEP_SUMMARY"
             done
           done
