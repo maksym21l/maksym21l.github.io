@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Сторінку не знайдено | Максим Лесів" description="Такої сторінки немає. Поверніться на головну або напишіть мені.">
+  <section class="section wrap nf">
+    <p class="eyebrow">Помилка 404</p>
+    <h1>Такої сторінки немає</h1>
+    <p class="lead">Можливо, посилання застаріло. Усі роботи є на головній, а якщо шукали щось конкретне, просто напишіть.</p>
+    <div class="nf__actions">
+      <a class="btn btn--primary" href="/">На головну</a>
+      <a class="btn btn--ghost" href="#contact" data-open-contacts>Написати</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .nf { display: grid; gap: 16px; max-width: 720px; min-height: 60vh; align-content: center; }
+  .nf__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+</style>

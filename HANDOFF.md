@@ -1,6 +1,6 @@
 # Де ми зупинились (для наступної сесії Claude)
 
-Оновлено: 2026-11-26
+Оновлено: 2026-11-26 (сайт опубліковано)
 
 ## Що це
 Сайт-портфоліо Максима Лесіва для заявок на Freelancehunt. Astro 5, статичний, mobile-first, керування однією рукою.
@@ -14,11 +14,14 @@
 - Lighthouse: Accessibility / Best Practices / SEO = 100. Сторінки проєктів 92–99 Performance.
 - Workflow деплою `.github/workflows/deploy.yml` (дії закріплені за SHA).
 
-## Що лишилось (по черзі)
-1. `gh auth login` — останній раз впав з «error connecting to github.com». Перевірити `gh auth status`.
-2. Створити публічний репозиторій `maksym21l.github.io`, запушити `redesign` як `main`, увімкнути Pages (Source: GitHub Actions), дочекатися деплою.
-3. Заміряти PageSpeed Insights (mobile) на живому сайті. Головна локально давала 70–99 (шум headless); ціль 93+.
-4. Аудит web-design-guidelines по новому сайту + фінальні перевірки (задача 7 плану).
+## Опубліковано
+- Живий сайт: https://maksym21l.github.io/ (репо maksym21l/maksym21l.github.io, гілка `main` = локальна `redesign`).
+- Деплой: кожен push у `main` → `.github/workflows/deploy.yml`.
+- Замір: Actions → «Lighthouse (live site)» → Run workflow (чистий сервер, 3 прогони на сторінку). Останній: усі сторінки 100/100/100/100, CLS 0.
+- Локальний Lighthouse на цьому ПК шумний (TBT від GPU-очікування) — довіряти workflow, не локальному.
+
+## Далі
+- Зібрати фідбек Максима по живому сайту і внести правки.
 
 ## Правила
 - Контакти точно: тел. +380936273671, Telegram @maks1i_k, Instagram @maksss1im.rrr.
